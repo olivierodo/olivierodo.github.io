@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Olivier Rodomond</title>
+  <meta name="description" content="Olivier Rodomond, CTO of QMIN. 15+ years building API-first platforms for insurers and telcos. Now building AI-native insurance distribution." />
+  <meta property="og:title" content="Olivier Rodomond — CTO, QMIN" />
+  <meta property="og:description" content="Great AI is built on great foundations." />
+  <meta property="og:image" content="https://olivierodo.me/images/qmin-signature.png" />
+  <link rel="icon" type="image/png" href="/images/qmin-signature.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --fg: #111111;
+      --fg-2: #5c5c5c;
+      --fg-3: #9a9a9a;
+      --line: #ececec;
+      --chip: #f2f2f2;
+      --ai: #111111;
+      --ai-fg: #fcfcfc;
+      --ok: #1f9d55;
+      --ease: cubic-bezier(.2, .7, .1, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0b;
+        --fg: #ededed;
+        --fg-2: #a0a0a0;
+        --fg-3: #6a6a6a;
+        --line: #1f1f1f;
+        --chip: #171717;
+        --ai: #ededed;
+        --ai-fg: #0b0b0b;
+        --ok: #3ccf7a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 400 15px/1.65 Geist, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--fg); color: var(--bg); }
+    .col { max-width: 640px; margin: 0 auto; padding: 96px 24px 80px; }
+    @media (max-width: 560px) { .col { padding-top: 56px; } }
+    .mono { font: 400 12.5px/1.6 "Geist Mono", ui-monospace, monospace; }
+    .fg2 { color: var(--fg-2); }
+    .fg3 { color: var(--fg-3); }
+    p { margin: 0 0 14px; }
+
+    /* Links: underline draws on hover */
+    a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s var(--ease); }
+    a:hover { background-size: 100% 1px; }
+    .ul { background-size: 100% 1px; background-image: linear-gradient(var(--fg-3), var(--fg-3)); }
+    .ul:hover { background-image: linear-gradient(var(--fg), var(--fg)); }
+
+    /* Entry animation */
+    .in { opacity: 0; transform: translateY(8px); filter: blur(4px); animation: in .8s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+    @keyframes in { to { opacity: 1; transform: none; filter: none; } }
+
+    /* Header */
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+    header img { width: 44px; height: 44px; border-radius: 50%; filter: grayscale(1); transition: filter .4s; }
+    header img:hover { filter: none; }
+    header h1 { font-size: 15px; font-weight: 500; margin: 0; line-height: 1.3; }
+    header .sub { color: var(--fg-2); }
+    .status { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--fg-3); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2.4s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .colon { animation: blink 2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (max-width: 480px) { .status { display: none; } }
+
+    .intro { font-size: 15px; }
+    .intro strong { font-weight: 500; }
+
+    /* Sections */
+    section { display: grid; grid-template-columns: 128px 1fr; gap: 0 24px; padding-top: 56px; }
+    section > h2 { margin: 0; font: inherit; color: var(--fg-3); }
+    @media (max-width: 560px) { section { grid-template-columns: 1fr; gap: 10px; padding-top: 44px; } }
+
+    /* Figures */
+    .figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 24px; }
+    .figs b { display: block; font-weight: 500; font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .figs span { color: var(--fg-2); font-size: 13.5px; line-height: 1.45; display: block; }
+
+    /* Layer stack */
+    .stack { margin: 22px 0 8px; display: flex; flex-direction: column-reverse; gap: 6px; }
+    .lyr {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 8px; background: var(--chip); color: var(--fg);
+      opacity: 0; transform: translateY(-28px); transition: opacity .6s var(--ease), transform .7s var(--ease);
+      transition-delay: calc(var(--d) * 260ms);
+    }
+    .lyr span:last-child { color: var(--fg-3); }
+    .lyr.ai { background: var(--ai); color: var(--ai-fg); }
+    .lyr.ai span:last-child { color: var(--ai-fg); opacity: .6; }
+    .stack.go .lyr { opacity: 1; transform: none; }
+    .lyr:nth-child(1) { margin-left: 0; }
+    .lyr:nth-child(2) { margin-left: 4%; }
+    .lyr:nth-child(3) { margin-left: 8%; }
+    .lyr:nth-child(4) { margin-left: 12%; }
+    .stack-cap { color: var(--fg-3); margin-bottom: 18px; }
+
+    /* Lists with hover focus */
+    .list { list-style: none; margin: 0; padding: 0; }
+    .list > li { transition: opacity .25s; }
+    .list:hover > li { opacity: .38; }
+    .list:hover > li:hover { opacity: 1; }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 8px 0; }
+    .item .t { font-weight: 500; }
+    .item .r { color: var(--fg-2); }
+    .item .y { color: var(--fg-3); white-space: nowrap; }
+    .item .d { grid-column: 1 / -1; color: var(--fg-2); font-size: 14px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .45s var(--ease), opacity .35s, margin .35s; }
+    .list.exp > li:hover .d, .list.exp > li:focus-within .d, .list.exp > li.open .d { max-height: 240px; opacity: 1; margin-top: 6px; }
+    @media (hover: none) { .list.exp .d { max-height: none; opacity: 1; margin-top: 4px; } }
+    .d ul { margin: 0; padding: 0; list-style: none; }
+    .d li::before { content: "– "; color: var(--fg-3); }
+    .d li { margin: 2px 0; }
+
+    .now-row { display: flex; gap: 12px; align-items: flex-start; }
+    .now-row img { width: 22px; height: 22px; margin-top: 1px; }
+
+    blockquote { margin: 0; color: var(--fg-2); }
+    blockquote cite { display: block; color: var(--fg-3); font-style: normal; margin-top: 4px; }
+
+    /* Copy email */
+    .copy { all: unset; cursor: pointer; position: relative; display: inline-grid; }
+    .copy span { grid-area: 1 / 1; transition: opacity .25s, transform .3s var(--ease); }
+    .copy .done { opacity: 0; transform: translateY(6px); color: var(--ok); }
+    .copy.ok .addr { opacity: 0; transform: translateY(-6px); }
+    .copy.ok .done { opacity: 1; transform: none; }
+    .copy .addr { background-image: linear-gradient(var(--fg-3), var(--fg-3)); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; }
+
+    pre { margin: 0; font: 400 12px/1.7 "Geist Mono", monospace; color: var(--fg-2); white-space: pre-wrap; }
+    footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--fg-3); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .in { animation: none; opacity: 1; transform: none; filter: none; }
+      .lyr { transition: none; opacity: 1; transform: none; }
+      .dot, .colon { animation: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="col">
+
+  <header class="in" style="--i:0">
+    <img src="images/qmin-signature.png" alt="Olivier Rodomond" />
+    <div>
+      <h1>Olivier Rodomond</h1>
+      <div class="sub">CTO at QMIN</div>
+    </div>
+    <div class="status mono"><span class="dot"></span>Bangkok <span id="clock">--<span class="colon">:</span>--</span></div>
+  </header>
+
+  <div class="intro">
+    <p class="in" style="--i:1">I build platforms that people and AI agents can both rely on.</p>
+    <p class="in fg2" style="--i:2">For fifteen years I've worked on API-first, secure foundations for insurers and telcos across Asia and Europe.
+      Now I'm CTO of <strong style="color:var(--fg)">QMIN</strong>, an AI-native platform for insurance distribution, built on everything those years taught me.</p>
+  </div>
+
+  <section class="in" style="--i:3">
+    <h2>Proof</h2>
+    <div class="figs">
+      <div><b data-count="15" data-suffix="+">15+</b><span>years shipping, from engineer to CTO</span></div>
+      <div><b>1st</b><span>open insurance platform in Thailand, at FWD</span></div>
+      <div><b data-count="30" data-suffix="×">30×</b><span>release frequency at Krungthai-AXA</span></div>
+      <div><b data-count="4">4</b><span>countries: Thailand, Poland, France, USA</span></div>
+    </div>
+  </section>
+
+  <section class="in" style="--i:4">
+    <h2>Thesis</h2>
+    <div>
+      <p>Great AI is built on great foundations.</p>
+      <p class="fg2">An AI agent is the most demanding API consumer you'll ever have. It reads every contract literally,
+        calls at machine speed, and does exactly what your permissions allow. Companies that skipped the groundwork are finding
+        that out now. I spent ten years laying it.</p>
+      <div class="stack" id="stack" aria-label="Foundation layers, built bottom-up">
+        <div class="lyr" style="--d:0"><span>API-first</span><span class="mono">2014</span></div>
+        <div class="lyr" style="--d:1"><span>Governance &amp; delivery</span><span class="mono">2016</span></div>
+        <div class="lyr" style="--d:2"><span>Security &amp; identity</span><span class="mono">2016</span></div>
+        <div class="lyr ai" style="--d:3"><span>AI-native</span><span class="mono">Now</span></div>
+      </div>
+      <div class="stack-cap mono">Each layer makes the next one safe.</div>
+      <ul class="list">
+        <li class="item"><span class="t">Data</span><span class="y mono">i</span><span class="d" style="max-height:none;opacity:1">Model the business, not the database.</span></li>
+        <li class="item"><span class="t">Security</span><span class="y mono">ii</span><span class="d" style="max-height:none;opacity:1">Secure by default, not by review. The safe path is the easy path.</span></li>
+        <li class="item"><span class="t">Developer experience</span><span class="y mono">iii</span><span class="d" style="max-height:none;opacity:1">If it's hard to use, it won't be used.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="in" style="--i:5">
+    <h2>Now</h2>
+    <div class="now-row">
+      <img src="images/qmin-mark.png" alt="" />
+      <div>
+        <p><strong style="font-weight:500">QMIN</strong>, Chief Technology Officer</p>
+        <p class="fg2">An AI-native platform for insurance distribution, covering advisor networks, product catalogs, incentive campaigns and performance insights.
+          I own the technology vision and the platform it runs on: architecture, security and identity, data, AI agents as first-class users, and the engineering team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in" style="--i:6">
+    <h2>Experience</h2>
+    <ul class="list exp">
+      <li class="item" tabindex="0"><span><span class="t">FWD</span> <span class="r">SVP, Head of API Governance</span></span><span class="y mono">2019–24</span>
+        <div class="d"><ul>
+          <li>Delivered the first open insurance platform in Thailand.</li>
+          <li>Built the API team from scratch and ran business APIs as products.</li>
+          <li>Launched the developer portal and the enterprise DevOps capability.</li>
+        </ul></div></li>
+      <li class="item" tabindex="0"><span><span class="t">Orange</span> <span class="r">API Coach &amp; Product Owner</span></span><span class="y mono">2018–19</span>
+        <div class="d"><ul>
+          <li>Coached the API team behind Orange Flex in Poland.</li>
+          <li>Hardened API security and rolled out OpenID Connect registration.</li>
+        </ul></div></li>
+      <li class="item" tabindex="0"><span><span class="t">Krungthai-AXA</span> <span class="r">Software Architect &amp; API PO</span></span><span class="y mono">2016–18</span>
+        <div class="d"><ul>
+          <li>Shipped the company's business API on microservices.</li>
+          <li>Took delivery from monthly to daily releases.</li>
+          <li>Introduced continuous testing in production.</li>
+        </ul></div></li>
+      <li class="item" tabindex="0"><span><span class="t">Palo IT</span> <span class="r">Tech Lead</span></span><span class="y mono">2015–16</span>
+        <div class="d"><ul><li>Lifted a site's conversion rate from 0.3% to 25% with lean-startup methods.</li></ul></div></li>
+      <li class="item" tabindex="0"><span><span class="t">Earlier</span> <span class="r">Co-founder Vizzuel, Astria, Buymeby</span></span><span class="y mono">2009–15</span>
+        <div class="d"><ul><li>Built products for 200,000 customers in Paris and New York.</li></ul></div></li>
+    </ul>
+  </section>
+
+  <section class="in" style="--i:7">
+    <h2>Projects</h2>
+    <ul class="list">
+      <li><a class="item" href="https://github.com/restqa/restqa" target="_blank" rel="noopener"><span><span class="t">RestQA</span> <span class="r">End-to-end API testing</span></span><span class="y mono">↗</span></a></li>
+      <li><a class="item" href="https://github.com/restqa/gherkin-linter-action" target="_blank" rel="noopener"><span><span class="t">Gherkin Linter</span> <span class="r">GitHub Action</span></span><span class="y mono">↗</span></a></li>
+      <li><a class="item" href="https://github.com/marketplace/actions/404-links" target="_blank" rel="noopener"><span><span class="t">404 Links</span> <span class="r">Docs link checker</span></span><span class="y mono">↗</span></a></li>
+      <li><a class="item" href="https://github.com/marketplace/actions/awesome-cv-builder" target="_blank" rel="noopener"><span><span class="t">Awesome CV Builder</span> <span class="r">Résumé as code</span></span><span class="y mono">↗</span></a></li>
+      <li><a class="item" href="https://github.com/olivierodo/pair-with-me" target="_blank" rel="noopener"><span><span class="t">Pair with me</span> <span class="r">Mentoring since 2010</span></span><span class="y mono">↗</span></a></li>
+    </ul>
+  </section>
+
+  <section class="in" style="--i:8">
+    <h2>Writing</h2>
+    <ul class="list">
+      <li><a class="item" href="https://dev.to/olivierodo/stop-fighting-with-npm-by-isolating-it-into-a-containers-2fko" target="_blank" rel="noopener"><span class="r" style="color:var(--fg)">Stop fighting with npm by isolating it in a container</span><span class="y mono">2021</span></a></li>
+      <li><a class="item" href="https://medium.com/@Olivierodo/build-an-mvp-with-a-costless-logging-system-through-social-media-ffad9eeb9d33" target="_blank" rel="noopener"><span class="r" style="color:var(--fg)">Build an MVP with a costless logging system</span><span class="y mono">2018</span></a></li>
+      <li><a class="item" href="https://medium.com/@Olivierodo/docker-how-to-simply-manage-your-micro-services-app-with-nodejs-489b8825053" target="_blank" rel="noopener"><span class="r" style="color:var(--fg)">Micro-services with Docker and NodeJS</span><span class="y mono">2016</span></a></li>
+    </ul>
+  </section>
+
+  <section class="in" style="--i:9">
+    <h2>Recognition</h2>
+    <ul class="list">
+      <li class="item"><span class="t">Hack4Good, 1st place</span><span class="y mono">2014</span></li>
+      <li class="item"><span class="t">AXA × Salesforce hackathon, 3rd place</span><span class="y mono">2013</span></li>
+      <li class="item"><span class="t">CNCF Certified Kubernetes Developer</span><span class="y mono">2021</span></li>
+    </ul>
+  </section>
+
+  <section class="in" style="--i:10">
+    <h2>Contact</h2>
+    <div>
+      <p class="fg2">I'm open to conversations with insurers, founders and engineering leaders about API strategy, platform security, and putting agents into production. Advisory and speaking requests are welcome.</p>
+      <p>
+        <button class="copy" id="copy" type="button" aria-label="Copy email address"><span class="addr">hi@olivierodo.me</span><span class="done">Copied to clipboard</span></button>
+        <span class="fg3"> · </span><a class="ul" href="https://linkedin.com/in/olivierodo" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="fg3"> · </span><a class="ul" href="https://github.com/olivierodo" target="_blank" rel="noopener">GitHub</a>
+        <span class="fg3"> · </span><a class="ul" href="https://github.com/olivierodo/Awesome-CV/releases/download/latest/olivier-rodomond.pdf" target="_blank" rel="noopener">Résumé</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="in" style="--i:11">
+    <h2>Notes</h2>
+    <pre>curl olivierodo.me/mac  | bash -
+curl olivierodo.me/dev  | bash -
+curl olivierodo.me/pair | bash -</pre>
+  </section>
+
+  <footer class="mono in" style="--i:12"><span>© Olivier Rodomond</span><span>13.75° N, 100.50° E</span></footer>
+</main>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Bangkok clock with blinking colon
+    var clock = document.getElementById('clock');
+    function tick() {
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date());
+        var h = parts.find(function (p) { return p.type === 'hour'; }).value;
+        var m = parts.find(function (p) { return p.type === 'minute'; }).value;
+        clock.innerHTML = h + '<span class="colon">:</span>' + m;
+      } catch (e) {}
+    }
+    tick(); setInterval(tick, 20000);
+
+    // Layer stack builds when scrolled into view
+    var stack = document.getElementById('stack');
+    if (reduce || !('IntersectionObserver' in window)) { stack.classList.add('go'); }
+    else {
+      new IntersectionObserver(function (es, o) {
+        es.forEach(function (e) { if (e.isIntersecting) { setTimeout(function () { stack.classList.add('go'); }, 250); o.disconnect(); } });
+      }, { threshold: 0.6 }).observe(stack);
+    }
+
+    // Count-up figures
+    if (!reduce) {
+      document.querySelectorAll('[data-count]').forEach(function (el) {
+        var n = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null;
+        el.textContent = '0' + suf;
+        setTimeout(function () {
+          requestAnimationFrame(function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min((ts - t0) / 1100, 1), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(n * e) + suf;
+            if (p < 1) requestAnimationFrame(step);
+          });
+        }, 450);
+      });
+    }
+
+    // Tap to expand experience rows on touch devices
+    document.querySelectorAll('.list.exp > li').forEach(function (li) {
+      li.addEventListener('click', function () { li.classList.toggle('open'); });
+    });
+
+    // Copy email
+    var btn = document.getElementById('copy');
+    btn.addEventListener('click', function () {
+      var done = function () { btn.classList.add('ok'); setTimeout(function () { btn.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText('hi@olivierodo.me').then(done, function () { location.href = 'mailto:hi@olivierodo.me'; });
+      else location.href = 'mailto:hi@olivierodo.me';
+    });
+  })();
+</script>
+</body>
+</html>
