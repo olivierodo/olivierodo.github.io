@@ -1,0 +1,16 @@
+{
+  "name": "site-digest",
+  "private": true,
+  "type": "module",
+  "description": "Weekly GA4 digest for olivierodo.me, analysed by Claude and posted as a GitHub issue.",
+  "scripts": {
+    "digest": "node digest.mjs",
+    "sample": "node digest.mjs --sample"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

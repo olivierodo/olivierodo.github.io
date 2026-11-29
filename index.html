@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ga="G-XXXXXXXXXX">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -208,7 +208,7 @@
   <div class="sh in" style="--i:4"><h2>Selected work</h2><span class="mono">04 case studies</span></div>
 
   <!-- 01 QMIN -->
-  <article class="case rv">
+  <article class="case rv" data-case="qmin" data-pos="1">
     <div class="viz">
       <span class="tag mono">01 · Now</span>
       <div class="stack" aria-label="Foundation layers, built bottom-up">
@@ -232,7 +232,7 @@
   </article>
 
   <!-- 02 FWD -->
-  <article class="case rv">
+  <article class="case rv" data-case="fwd" data-pos="2">
     <div class="viz">
       <span class="tag mono">02 · Open insurance</span>
       <svg viewBox="0 0 640 360" aria-hidden="true">
@@ -264,7 +264,7 @@
   </article>
 
   <!-- 03 Krungthai-AXA -->
-  <article class="case rv">
+  <article class="case rv" data-case="krungthai-axa" data-pos="3">
     <div class="viz">
       <span class="tag mono">03 · Delivery</span>
       <svg viewBox="0 0 640 360" aria-hidden="true">
@@ -288,7 +288,7 @@
   </article>
 
   <!-- 04 Orange -->
-  <article class="case rv">
+  <article class="case rv" data-case="orange" data-pos="4">
     <div class="viz">
       <span class="tag mono">04 · Identity</span>
       <svg viewBox="0 0 640 360" aria-hidden="true">
@@ -352,8 +352,8 @@
   </div>
 
   <!-- Contact -->
-  <div class="sh rv"><h2>Contact</h2><span class="mono">advisory · speaking</span></div>
-  <div class="rv">
+  <div class="sh rv" data-section="contact"><h2>Contact</h2><span class="mono">advisory · speaking</span></div>
+  <div class="rv" data-section="contact">
     <p class="cta">Building AI on top of systems that weren't ready for it? Let's talk.</p>
     <p>
       <button class="copy" id="copy" type="button" aria-label="Copy email address"><span class="addr">hi@olivierodo.me</span><span class="done">Copied to clipboard</span></button>
@@ -420,5 +420,6 @@
     });
   })();
 </script>
+<script src="assets/js/track.js" defer></script>
 </body>
 </html>
