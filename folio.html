@@ -130,7 +130,7 @@
 
     /* Copy email */
     .copy { all: unset; cursor: pointer; position: relative; display: inline-grid; }
-    .copy span { grid-area: 1 / 1; transition: opacity .25s, transform .3s var(--ease); }
+    .copy span { grid-area: 1 / 1; justify-self: start; white-space: nowrap; transition: opacity .25s, transform .3s var(--ease); }
     .copy .done { opacity: 0; transform: translateY(6px); color: var(--ok); }
     .copy.ok .addr { opacity: 0; transform: translateY(-6px); }
     .copy.ok .done { opacity: 1; transform: none; }
