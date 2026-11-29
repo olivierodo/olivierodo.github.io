@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Olivier Rodomond — Building QMIN</title>
-  <meta name="description" content="Olivier Rodomond (0livier0d0) — building QMIN, the AI platform for insurance distribution. Platform builder, former Head of API Governance, 15+ years of shipping code." />
-  <meta property="og:title" content="Olivier Rodomond — Building QMIN" />
-  <meta property="og:description" content="Platforms, APIs and AI-native products. Now building QMIN." />
+  <title>Olivier Rodomond — CTO, QMIN</title>
+  <meta name="description" content="Olivier Rodomond, CTO of QMIN. 15+ years building API-first platforms for insurers and telcos (FWD, Krungthai-AXA, Orange). Now building AI-native insurance distribution on top of those foundations." />
+  <meta property="og:title" content="Olivier Rodomond — CTO, QMIN" />
+  <meta property="og:description" content="Great AI is built on great foundations. 15+ years of API-first platforms, now building AI-native insurance distribution." />
   <meta property="og:image" content="https://olivierodo.me/images/qmin-signature.png" />
   <meta property="og:url" content="https://olivierodo.me/" />
   <meta name="twitter:card" content="summary" />
@@ -14,6 +14,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Olivier Rodomond",
+    "jobTitle": "Chief Technology Officer",
+    "worksFor": { "@type": "Organization", "name": "QMIN" },
+    "url": "https://olivierodo.me",
+    "image": "https://olivierodo.me/images/qmin-signature.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bangkok", "addressCountry": "TH" },
+    "sameAs": ["https://linkedin.com/in/olivierodo", "https://github.com/olivierodo", "https://x.com/olivierodo"]
+  }
+  </script>
   <style>
     :root {
       --bg: #fbfaf8;
@@ -52,7 +65,7 @@
     }
     a { color: var(--accent-ink); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
     /* Nav */
     nav {
@@ -63,24 +76,26 @@
     }
     nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
     .brand { font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-    .brand span { color: var(--accent); }
+    .brand:hover { text-decoration: none; }
+    .brand span { color: var(--muted); font-weight: 500; }
     nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 15px; }
     nav ul a { color: var(--muted); }
     nav ul a:hover { color: var(--ink); text-decoration: none; }
-    @media (max-width: 640px) { nav ul { display: none; } }
+    @media (max-width: 720px) { nav ul { display: none; } }
 
     /* Hero */
-    .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .hero { padding: 88px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 14px; font-weight: 500; color: var(--accent-ink);
+      font-size: 14px; font-weight: 600; color: var(--accent-ink);
       background: var(--accent-soft); padding: 6px 12px 6px 8px; border-radius: 999px;
     }
     .eyebrow img { width: 18px; height: 18px; }
-    h1 { font-size: clamp(36px, 5.4vw, 58px); line-height: 1.08; letter-spacing: -.03em; margin: 22px 0 20px; font-weight: 700; }
+    h1 { font-size: clamp(38px, 5.8vw, 64px); line-height: 1.05; letter-spacing: -.035em; margin: 22px 0 22px; font-weight: 700; }
     h1 em { font-style: normal; color: var(--accent); }
-    .lede { font-size: 19px; color: var(--muted); max-width: 580px; margin: 0 0 32px; }
-    .portrait { width: 240px; height: 240px; border-radius: 50%; box-shadow: var(--shadow); border: 6px solid var(--surface); }
+    .lede { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 0 32px; }
+    .lede strong { color: var(--ink); font-weight: 600; }
+    .portrait { width: 250px; height: 250px; border-radius: 50%; box-shadow: var(--shadow); border: 6px solid var(--surface); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -90,72 +105,127 @@
     .btn:hover { text-decoration: none; border-color: var(--accent); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.primary:hover { filter: brightness(1.08); }
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding: 48px 0 56px; gap: 28px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0 40px; gap: 28px; }
       .portrait { width: 140px; height: 140px; order: -1; }
     }
 
+    /* Proof strip */
+    .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin-bottom: 28px; }
+    .proof div { padding: 22px 24px; border-left: 1px solid var(--line); }
+    .proof div:first-child { border-left: 0; }
+    .proof b { display: block; font-size: 30px; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+    .proof span { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    @media (max-width: 800px) {
+      .proof { grid-template-columns: 1fr 1fr; }
+      .proof div:nth-child(3) { border-left: 0; }
+      .proof div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; color: var(--muted); font-size: 14px; margin: 0 0 72px; }
+    .logos b { font-size: 17px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; opacity: .8; }
+
     /* Sections */
-    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
     .kicker { font: 500 13px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-ink); margin: 0 0 12px; }
-    h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 16px; }
-    .section-intro { color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+    h2 { font-size: clamp(28px, 3.8vw, 40px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 18px; max-width: 760px; }
+    .section-intro { color: var(--muted); max-width: 680px; margin: 0 0 40px; font-size: 18px; }
+    .section-intro strong { color: var(--ink); font-weight: 600; }
+
+    /* Thesis: layered stack */
+    .stack { display: grid; gap: 12px; }
+    .layer {
+      display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px;
+    }
+    .layer.top { border-color: var(--accent); box-shadow: var(--shadow); }
+    .layer .era { font: 500 13px "JetBrains Mono", monospace; color: var(--muted); padding-top: 3px; }
+    .layer .era b { display: block; font: 600 17px Inter, sans-serif; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+    .layer.top .era b { color: var(--accent-ink); }
+    .layer p { margin: 0; color: var(--muted); }
+    .layer p strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .layer { grid-template-columns: 1fr; gap: 8px; padding: 20px; } }
+
+    blockquote {
+      margin: 44px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(--accent);
+      font-size: 20px; font-style: italic; color: var(--ink); max-width: 760px;
+    }
+    blockquote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px;
+      transition: border-color .15s, transform .15s;
+    }
+    a.card { color: inherit; display: block; }
+    a.card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .card .num { font: 500 13px "JetBrains Mono", monospace; color: var(--accent); display: block; margin-bottom: 14px; }
+    .card .meta { font: 13px "JetBrains Mono", monospace; color: var(--muted); margin-top: 14px; display: block; }
 
     /* Now / QMIN */
     .now {
       display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start;
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: 32px; box-shadow: var(--shadow);
+      padding: 34px; box-shadow: var(--shadow); margin-bottom: 20px;
     }
     .now img { width: 64px; height: 64px; }
-    .now h3 { margin: 0 0 8px; font-size: 22px; }
-    .now p { margin: 0 0 14px; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .tags li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
-    @media (max-width: 560px) { .now { grid-template-columns: 1fr; padding: 24px; } }
+    .now h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.02em; }
+    .now .role { font: 500 14px "JetBrains Mono", monospace; color: var(--accent-ink); margin: 0 0 14px; }
+    .now p { margin: 0 0 16px; color: var(--muted); }
+    .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+    .checks li { position: relative; padding-left: 22px; font-size: 15.5px; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    @media (max-width: 640px) { .now { grid-template-columns: 1fr; padding: 24px; } .checks { grid-template-columns: 1fr; } }
 
-    /* Pillars */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
-      transition: border-color .15s, transform .15s;
-    }
-    a.card { color: inherit; display: block; }
-    a.card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
-    .card h3 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-    .card .num { font: 500 13px "JetBrains Mono", monospace; color: var(--accent); display: block; margin-bottom: 14px; }
-    .card .meta { font: 13px "JetBrains Mono", monospace; color: var(--muted); margin-top: 14px; display: block; }
+    /* Timeline */
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .job { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .job:first-child { padding-top: 0; }
+    .job .when { font: 14px "JetBrains Mono", monospace; color: var(--muted); padding-top: 4px; }
+    .job .when span { display: block; margin-top: 4px; font-family: Inter, sans-serif; }
+    .job h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+    .job .title { color: var(--accent-ink); font-weight: 600; font-size: 15px; margin: 2px 0 12px; }
+    .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .job li { margin: 4px 0; }
+    .job li strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .job { grid-template-columns: 1fr; gap: 6px; } }
 
-    blockquote {
-      margin: 40px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(--accent);
-      font-size: 19px; font-style: italic; color: var(--ink);
-    }
-    blockquote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
+    /* Recognition */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .fact { border-top: 2px solid var(--accent); padding-top: 14px; }
+    .fact b { display: block; font-size: 17px; }
+    .fact span { color: var(--muted); font-size: 15px; }
 
     /* Writing */
     .posts { list-style: none; margin: 0; padding: 0; }
     .posts li { border-bottom: 1px solid var(--line); }
-    .posts a { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; color: var(--ink); }
+    .posts a { display: flex; justify-content: space-between; gap: 24px; padding: 15px 0; color: var(--ink); }
     .posts a:hover { text-decoration: none; color: var(--accent-ink); }
     .posts time { font: 14px "JetBrains Mono", monospace; color: var(--muted); white-space: nowrap; }
 
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
+    h2.small { font-size: 24px; }
+
     /* Notes */
-    .note { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
-    .note p { margin: 0; }
+    details { border-top: 1px solid var(--line); padding: 22px 0 0; color: var(--muted); }
+    summary { cursor: pointer; font-size: 15px; }
+    .note { padding: 14px 0 0; }
+    .note p { margin: 0 0 6px; font-size: 15px; }
     .note pre {
-      grid-column: 1 / -1; margin: 0; padding: 12px 16px; border-radius: 10px; overflow-x: auto;
-      background: var(--code-bg); font: 14px "JetBrains Mono", monospace; color: var(--ink);
+      margin: 0; padding: 10px 14px; border-radius: 10px; overflow-x: auto;
+      background: var(--code-bg); font: 13.5px "JetBrains Mono", monospace; color: var(--ink);
     }
-    .note a { font-size: 14px; }
 
-    /* Pair */
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-    .pair img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
-    @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+    /* Contact */
+    .cta { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 44px; box-shadow: var(--shadow); }
+    .cta h2 { margin-bottom: 12px; }
+    .cta .section-intro { margin-bottom: 28px; }
+    @media (max-width: 560px) { .cta { padding: 28px 22px; } }
 
-    /* Footer */
-    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
+    footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; }
   </style>
@@ -164,12 +234,12 @@
 
   <nav>
     <div class="wrap">
-      <a class="brand" href="#">0livier0d0<span>.</span></a>
+      <a class="brand" href="#">Olivier Rodomond <span>· CTO, QMIN</span></a>
       <ul>
-        <li><a href="#now">Now</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#qmin">QMIN</a></li>
+        <li><a href="#track-record">Track record</a></li>
         <li><a href="#open-source">Open source</a></li>
-        <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -179,166 +249,287 @@
 
     <header class="hero">
       <div>
-        <span class="eyebrow"><img src="images/qmin-mark.png" alt="" /> Now building QMIN</span>
-        <h1>I build platforms that connect <em>people</em>, <em>products</em> and <em>APIs</em>.</h1>
+        <span class="eyebrow"><img src="images/qmin-mark.png" alt="" /> CTO, QMIN</span>
+        <h1>Great AI is built on <em>great foundations</em>.</h1>
         <p class="lede">
-          I'm Olivier. Platform builder, former Head of API Governance and a programming addict for 15+ years.
-          I'm now building QMIN, an AI-native platform for insurance distribution.
+          I'm Olivier, CTO of QMIN. I spent a decade building <strong>API-first, secure platforms</strong> for
+          insurers and telcos across Asia and Europe. Now I'm building AI-native insurance distribution on
+          top of those foundations, which is why we can move fast <strong>and</strong> stay safe.
         </p>
         <div class="actions">
-          <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn" href="https://github.com/olivierodo/Awesome-CV/releases/download/latest/olivier-rodomond.pdf" target="_blank" rel="noopener">Download résumé</a>
+          <a class="btn primary" href="#contact">Work with me</a>
+          <a class="btn" href="https://github.com/olivierodo/Awesome-CV/releases/download/latest/olivier-rodomond.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
         </div>
       </div>
       <img class="portrait" src="images/qmin-signature.png" alt="Portrait of Olivier Rodomond" />
     </header>
 
-    <section id="now">
+    <div class="proof">
+      <div><b>15+ yrs</b><span>shipping software, from engineer to CTO</span></div>
+      <div><b>1st</b><span>open insurance platform in Thailand, at FWD</span></div>
+      <div><b>30×</b><span>release frequency: from monthly to daily, at Krungthai-AXA</span></div>
+      <div><b>4</b><span>countries worked across: Thailand, Poland, France, USA</span></div>
+    </div>
+    <div class="logos">
+      <span>Previously at</span>
+      <b>FWD</b><b>Krungthai-AXA</b><b>Orange</b><b>Palo IT</b>
+    </div>
+
+    <section id="thesis">
+      <p class="kicker">My thesis</p>
+      <h2>Foundations compound. AI just makes the interest visible.</h2>
+      <p class="section-intro">
+        An AI agent is the most demanding API consumer you will ever have. It reads every contract literally,
+        calls at machine speed, and does exactly what your permissions allow, and nothing less.
+        Companies that skipped the foundations are now finding that out the hard way.
+        <strong>I spent ten years laying them.</strong>
+      </p>
+
+      <div class="stack">
+        <div class="layer top">
+          <div class="era"><b>AI-native</b>Now · QMIN</div>
+          <p>Every capability is exposed as a tool that both <strong>people and AI agents</strong> can use, through the same
+            contracts, the same permissions and the same audit trail. Agents become safe to deploy because nothing
+            about them is special-cased.</p>
+        </div>
+        <div class="layer">
+          <div class="era"><b>Security &amp; identity</b>2016 → today</div>
+          <p>OpenID Connect, centralized identity, gateway policies and penetration tests built into CI. When
+            <strong>every caller is authenticated and every action is scoped</strong>, giving an agent access is a
+            configuration change, not a risk review.</p>
+        </div>
+        <div class="layer">
+          <div class="era"><b>Governance &amp; delivery</b>2016 → today</div>
+          <p>API-as-a-product, contribution models, continuous testing in production, and <strong>pipelines that let teams
+            release any day</strong>. Speed comes from confidence, and confidence comes from automation.</p>
+        </div>
+        <div class="layer">
+          <div class="era"><b>API-first</b>2014 → today</div>
+          <p>Contracts before code. OpenAPI as the source of truth. Breaking monoliths into services that are
+            <strong>designed to be consumed</strong>, first by developers and now by models.</p>
+        </div>
+      </div>
+
+      <blockquote>
+        “Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.”
+        <cite>Antoine de Saint-Exupéry, the line I design by</cite>
+      </blockquote>
+    </section>
+
+    <section id="principles">
+      <p class="kicker">How I lead</p>
+      <h2>Three principles I've applied at every company since 2016</h2>
+      <p class="section-intro">The tools change every few years. These haven't.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="num">01 · Data</span>
+          <h3>Model the business, not the database</h3>
+          <p>Business APIs reflect how the company actually works. Clean data contracts make analytics, integrations and AI accurate from day one.</p>
+        </div>
+        <div class="card">
+          <span class="num">02 · Security</span>
+          <h3>Secure by default, not by review</h3>
+          <p>Identity, least privilege and auditability belong to the platform, not each project. Teams ship faster because the safe path is the easy path.</p>
+        </div>
+        <div class="card">
+          <span class="num">03 · Developer experience</span>
+          <h3>If it's hard to use, it won't be used</h3>
+          <p>Portals, docs, automated pipelines and short feedback loops. A great developer experience is the biggest lever on engineering velocity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="qmin">
       <p class="kicker">Now</p>
       <div class="now">
         <img src="images/qmin-mark.png" alt="QMIN logo" />
         <div>
           <h3>QMIN</h3>
+          <p class="role">Chief Technology Officer</p>
           <p>
-            An AI platform for insurance distribution. It covers advisor networks, product catalogs, incentive campaigns,
-            performance insights and the workflows that tie them together. Every capability is exposed as an API
-            that people, teams and AI agents can all use.
+            QMIN is an AI-native platform for insurance distribution. It covers advisor networks, product catalogs,
+            incentive campaigns, performance insights and the workflows that connect them. As CTO I own the
+            technology vision and the platform it runs on.
           </p>
-          <ul class="tags">
-            <li>AI agents</li>
-            <li>API-first</li>
-            <li>MCP</li>
-            <li>Insurance distribution</li>
-            <li>Platform</li>
+          <ul class="checks">
+            <li>Platform architecture &amp; technical strategy</li>
+            <li>API-first design across every product</li>
+            <li>Security, identity &amp; access control</li>
+            <li>AI agents as first-class platform users</li>
+            <li>Engineering team &amp; delivery culture</li>
+            <li>Data, auditability &amp; compliance</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="work">
-      <p class="kicker">What I do</p>
-      <h2>From API governance to AI-native platforms</h2>
-      <p class="section-intro">
-        I've built developer ecosystems, products and platform companies around the world.
-        I've led digital transformations from the inside, and now I'm building one from scratch.
-      </p>
-      <div class="grid">
-        <div class="card">
-          <span class="num">01</span>
-          <h3>Platforms &amp; APIs</h3>
-          <p>API governance at international scale, developer ecosystems, and contracts designed to be consumed and to last.</p>
-        </div>
-        <div class="card">
-          <span class="num">02</span>
-          <h3>AI-native products</h3>
-          <p>Products designed so AI agents are first-class users. Well-shaped tools, clear permissions and auditable actions.</p>
-        </div>
-        <div class="card">
-          <span class="num">03</span>
-          <h3>Teams that ship</h3>
-          <p>An agile mindset with short feedback loops, close collaboration, and as much of the boring work automated as possible.</p>
-        </div>
+    <section id="track-record">
+      <p class="kicker">Track record</p>
+      <h2>Fifteen years, one direction</h2>
+      <p class="section-intro">Each role added a layer to the foundation I build on today.</p>
+
+      <ol class="timeline">
+        <li class="job">
+          <div class="when">Now<span>Bangkok</span></div>
+          <div>
+            <h3>QMIN</h3>
+            <p class="title">Chief Technology Officer</p>
+            <ul>
+              <li>Leading technology for an <strong>AI-native insurance distribution platform</strong> built API-first from day one.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">2019 – 2024<span>Bangkok</span></div>
+          <div>
+            <h3>FWD</h3>
+            <p class="title">SVP, Head of API Governance</p>
+            <ul>
+              <li>Built and delivered <strong>the first open insurance platform in Thailand</strong>.</li>
+              <li>Set up the API team from scratch and drove the <strong>enterprise API-first vision</strong>: business APIs as products.</li>
+              <li>Redesigned the API architecture around data, security and developer experience, including a <strong>standardized registration and login flow</strong>.</li>
+              <li>Launched the public developer portal and stood up the <strong>enterprise DevOps capability</strong>, with fully automated pipelines from dev to prod.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">2018 – 2019<span>Warsaw</span></div>
+          <div>
+            <h3>Orange</h3>
+            <p class="title">API Coach &amp; API Proxy Product Owner</p>
+            <ul>
+              <li>Coached the API team behind <strong>Orange Flex</strong>, Orange's mobile-first telco app.</li>
+              <li>Improved API security and rolled out the <strong>OpenID Connect registration flow</strong> with the mobile team.</li>
+              <li>Built an internal API portal for transparency across accounts, logs and contracts.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">2016 – 2018<span>Bangkok</span></div>
+          <div>
+            <h3>Krungthai-AXA Life</h3>
+            <p class="title">Software Architect &amp; API Product Owner</p>
+            <ul>
+              <li>Led the digital transformation team and shipped the company's <strong>business API on a microservice architecture</strong>.</li>
+              <li>Took delivery from <strong>one release a month to one release a day</strong> with ChatOps and automated pipelines.</li>
+              <li>Introduced <strong>continuous testing in production</strong> (contracts, gateway config and behavior) and data-driven detection of suspicious requests.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">2009 – 2016<span>Paris · NYC · Singapore</span></div>
+          <div>
+            <h3>Founder, engineer, tech lead</h3>
+            <p class="title">Vizzuel (co-founder) · Palo IT · Buymeby · Astria</p>
+            <ul>
+              <li>Co-founded a web and mobile studio and helped win corporate contracts.</li>
+              <li>At Palo IT, used lean-startup methods to lift a website's <strong>conversion rate from 0.3% to 25%</strong>.</li>
+              <li>Built products used by <strong>200,000 customers</strong>, and added penetration tests to CI years before "shift-left" was a buzzword.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="recognition">
+      <p class="kicker">Recognition &amp; community</p>
+      <div class="facts">
+        <div class="fact"><b>1st place, Hack4Good</b><span>Hackathon for social good · New York, 2014</span></div>
+        <div class="fact"><b>3rd place, AXA × Salesforce</b><span>BeMyApp hackathon · Paris, 2013</span></div>
+        <div class="fact"><b>CNCF CKAD</b><span>Certified Kubernetes Application Developer, 2021</span></div>
+        <div class="fact"><b>Engineering mentor</b><span>Free learn-to-code sessions and coaching since 2010</span></div>
       </div>
-      <blockquote>
-        “Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.”
-        <cite>Antoine de Saint-Exupéry</cite>
-      </blockquote>
     </section>
 
     <section id="open-source">
       <p class="kicker">Open source</p>
-      <h2>Things I've made in the open</h2>
-      <p class="section-intro">Tools for testing, quality and automation that I use myself.</p>
+      <h2>I still write the code</h2>
+      <p class="section-intro">Tools for API testing, quality and automation that I built in the open and use myself.</p>
       <div class="grid">
         <a class="card" href="https://github.com/restqa/restqa" target="_blank" rel="noopener">
           <h3>RestQA</h3>
-          <p>An open automation testing platform. API tests written in Gherkin that live alongside your code.</p>
-          <span class="meta">#testing #bdd #api</span>
+          <p>An open-source, end-to-end API testing platform that respects your data privacy. Tests are written in Gherkin and live alongside your code.</p>
+          <span class="meta">#api #bdd #openapi</span>
         </a>
         <a class="card" href="https://github.com/restqa/gherkin-linter-action" target="_blank" rel="noopener">
           <h3>Gherkin Linter</h3>
           <p>A GitHub Action that parses and validates your feature files (Gherkin / Cucumber).</p>
-          <span class="meta">#github-action #ci #cucumber</span>
+          <span class="meta">#github-action #ci</span>
         </a>
         <a class="card" href="https://github.com/marketplace/actions/404-links" target="_blank" rel="noopener">
           <h3>404 Links</h3>
           <p>A lightweight link checker that keeps broken links out of your Markdown docs.</p>
-          <span class="meta">#github-action #docs #qa</span>
+          <span class="meta">#github-action #docs</span>
         </a>
         <a class="card" href="https://github.com/marketplace/actions/awesome-cv-builder" target="_blank" rel="noopener">
           <h3>Awesome CV Builder</h3>
-          <p>Résumé as code. A LaTeX CV built as a PDF on every push through continuous integration.</p>
-          <span class="meta">#github-action #latex #automation</span>
+          <p>Résumé as code. My own CV is rebuilt as a PDF on every push.</p>
+          <span class="meta">#github-action #latex</span>
         </a>
-      </div>
-    </section>
-
-    <section id="pair">
-      <div class="pair">
-        <div>
-          <p class="kicker">Pair with me</p>
-          <h2>Let's write some code together</h2>
-          <p class="section-intro">
-            If you want to learn something I know, I'm happy to share it through pair programming.
-            The details are in the repo.
-          </p>
-          <a class="btn" href="https://github.com/olivierodo/pair-with-me" target="_blank" rel="noopener">pair-with-me →</a>
-        </div>
-        <a href="https://github.com/olivierodo/pair-with-me" target="_blank" rel="noopener"><img src="images/pair.png" alt="Pair programming with Olivier" /></a>
       </div>
     </section>
 
     <section id="writing">
-      <p class="kicker">Writing</p>
-      <h2>From the archive</h2>
-      <ul class="posts" id="posts">
-        <li><a href="https://dev.to/olivierodo/stop-fighting-with-npm-by-isolating-it-into-a-containers-2fko" target="_blank" rel="noopener"><span>Stop fighting with npm by isolating it into a container</span><time>2021</time></a></li>
-        <li><a href="https://medium.com/@Olivierodo/build-an-mvp-with-a-costless-logging-system-through-social-media-ffad9eeb9d33" target="_blank" rel="noopener"><span>Build an MVP with a costless logging system through social media</span><time>2018</time></a></li>
-        <li><a href="https://medium.com/@Olivierodo/get-your-mac-to-speak-to-you-with-the-commit-message-d943a00d2a36" target="_blank" rel="noopener"><span>Get your Mac to speak to you with the commit message</span><time>2018</time></a></li>
-        <li><a href="https://medium.com/@Olivierodo/docker-how-to-simply-manage-your-micro-services-app-with-nodejs-489b8825053" target="_blank" rel="noopener"><span>Docker — how to simply manage your micro-services app with NodeJS</span><time>2016</time></a></li>
-        <li><a href="https://medium.com/@Olivierodo/using-clipboard-mac-osx-terminal-fec09c618af4" target="_blank" rel="noopener"><span>Using the clipboard in the macOS terminal</span><time>2016</time></a></li>
-      </ul>
-    </section>
-
-    <section id="notes">
-      <p class="kicker">Notes to self</p>
-      <h2>Machine setup, one line each</h2>
-      <div class="note">
-        <p>New <strong>macOS</strong> dev machine</p>
-        <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/mac" target="_blank" rel="noopener">source</a>
-        <pre>$ curl https://olivierodo.me/mac | bash -</pre>
-      </div>
-      <div class="note">
-        <p>New <strong>Debian</strong> dev machine in the cloud</p>
-        <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/dev" target="_blank" rel="noopener">source</a>
-        <pre>$ curl https://olivierodo.me/dev | bash -</pre>
-      </div>
-      <div class="note">
-        <p><strong>Debian</strong> machine ready for pair programming</p>
-        <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/pair" target="_blank" rel="noopener">source</a>
-        <pre>$ curl https://olivierodo.me/pair | bash -</pre>
+      <div class="two-col">
+        <div>
+          <p class="kicker">Writing</p>
+          <h2 class="small">From the archive</h2>
+          <ul class="posts">
+            <li><a href="https://dev.to/olivierodo/stop-fighting-with-npm-by-isolating-it-into-a-containers-2fko" target="_blank" rel="noopener"><span>Stop fighting with npm by isolating it into a container</span><time>2021</time></a></li>
+            <li><a href="https://medium.com/@Olivierodo/build-an-mvp-with-a-costless-logging-system-through-social-media-ffad9eeb9d33" target="_blank" rel="noopener"><span>Build an MVP with a costless logging system</span><time>2018</time></a></li>
+            <li><a href="https://medium.com/@Olivierodo/get-your-mac-to-speak-to-you-with-the-commit-message-d943a00d2a36" target="_blank" rel="noopener"><span>Get your Mac to speak your commit messages</span><time>2018</time></a></li>
+            <li><a href="https://medium.com/@Olivierodo/docker-how-to-simply-manage-your-micro-services-app-with-nodejs-489b8825053" target="_blank" rel="noopener"><span>Managing a micro-services app with Docker and NodeJS</span><time>2016</time></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">Pair with me</p>
+          <h2 class="small">Let's write some code together</h2>
+          <p class="section-intro" style="font-size:16px">I've mentored engineers since 2010. If you'd like to learn something I know, I'm happy to share it through pair programming.</p>
+          <a class="btn" href="https://github.com/olivierodo/pair-with-me" target="_blank" rel="noopener">pair-with-me →</a>
+        </div>
       </div>
     </section>
 
     <section id="contact">
-      <p class="kicker">Contact</p>
-      <h2>Building something with APIs or AI agents?</h2>
-      <p class="section-intro">I'm always happy to talk about platforms, insurance tech, or a hard integration problem.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:hi@olivierodo.me">hi@olivierodo.me</a>
-        <a class="btn" href="https://linkedin.com/in/olivierodo" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="cta">
+        <p class="kicker">Contact</p>
+        <h2>Building AI on top of systems that weren't ready for it?</h2>
+        <p class="section-intro">
+          I'm happy to talk with insurers, founders and engineering leaders about API strategy, platform security,
+          and putting AI agents into production safely. Speaking and advisory requests are welcome.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:hi@olivierodo.me">hi@olivierodo.me</a>
+          <a class="btn" href="https://linkedin.com/in/olivierodo" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
       </div>
     </section>
+
+    <details>
+      <summary>Notes to self: one-line machine setup</summary>
+      <div class="note">
+        <p>macOS dev machine · <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/mac" target="_blank" rel="noopener">source</a></p>
+        <pre>$ curl https://olivierodo.me/mac | bash -</pre>
+      </div>
+      <div class="note">
+        <p>Debian dev machine in the cloud · <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/dev" target="_blank" rel="noopener">source</a></p>
+        <pre>$ curl https://olivierodo.me/dev | bash -</pre>
+      </div>
+      <div class="note">
+        <p>Debian machine for pair programming · <a href="https://github.com/olivierodo/olivierodo.github.io/blob/master/pair" target="_blank" rel="noopener">source</a></p>
+        <pre>$ curl https://olivierodo.me/pair | bash -</pre>
+      </div>
+    </details>
 
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© Olivier Rodomond · Bangkok</span>
+      <span>© Olivier Rodomond · CTO, QMIN · Bangkok</span>
       <ul>
-        <li><a href="https://github.com/olivierodo" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://linkedin.com/in/olivierodo" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://x.com/olivierodo" target="_blank" rel="noopener">X / Twitter</a></li>
+        <li><a href="https://github.com/olivierodo" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://x.com/olivierodo" target="_blank" rel="noopener">X</a></li>
         <li><a href="https://medium.com/@Olivierodo" target="_blank" rel="noopener">Medium</a></li>
       </ul>
     </div>
